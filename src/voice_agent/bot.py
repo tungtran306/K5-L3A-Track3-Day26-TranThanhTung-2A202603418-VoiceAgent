@@ -11,6 +11,7 @@ Mở:    http://localhost:7860/client
 from __future__ import annotations
 
 import os
+import sys
 import uuid
 
 from loguru import logger
@@ -40,6 +41,26 @@ from .transcript import TranscriptLogger
 async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: AgentConfig):
     session_id = uuid.uuid4().hex[:8]
     transcript = TranscriptLogger(session_id)
+    log_dir = transcript.path.parent
+    log_dir.mkdir(parents=True, exist_ok=True)
+    log_sink_id = logger.add(
+        log_dir / f"metrics-{session_id}.log",
+        encoding="utf-8",
+        level="DEBUG",
+    )
+    try:
+        await _run_bot_session(transport, runner_args, cfg, session_id, transcript)
+    finally:
+        logger.remove(log_sink_id)
+
+
+async def _run_bot_session(
+    transport: BaseTransport,
+    runner_args: RunnerArguments,
+    cfg: AgentConfig,
+    session_id: str,
+    transcript: TranscriptLogger,
+):
     kb = KnowledgeBase.from_file(cfg.knowledge_path)
     logger.info("Session {} | KB {} mục | {}", session_id, len(kb), cfg.summary())
 
@@ -122,6 +143,10 @@ async def bot(runner_args: RunnerArguments):
 
 
 if __name__ == "__main__":
+    for _stream in (sys.stdout, sys.stderr):
+        _reconf = getattr(_stream, "reconfigure", None)
+        if _reconf:
+            _reconf(encoding="utf-8", errors="replace")
     # Pipecat runner nạp .env với override=True khi import, làm mất biến đặt trên dòng lệnh
     # (vd: KNOWLEDGE_PATH=... voice-agent run). Khôi phục để biến shell luôn được ưu tiên.
     shell_env = dict(os.environ)

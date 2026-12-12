@@ -141,8 +141,11 @@ def cmd_run(args: argparse.Namespace) -> int:
         print(f"✗ {exc}\nSửa .env rồi chạy lại (kiểm tra bằng: voice-agent check).")
         return 1
     cmd = [sys.executable, "-m", "voice_agent.bot", "--host", args.host, "--port", str(args.port)]
-    print(f"→ Mở trình duyệt: http://localhost:{args.port}/client  (Ctrl+C để dừng)")
-    return subprocess.call(cmd, env=os.environ.copy())
+    env = os.environ.copy()
+    env.setdefault("PYTHONUTF8", "1")
+    env.setdefault("PYTHONIOENCODING", "utf-8")
+    print(f"→ Mở trình duyệt: http://localhost:{args.port}/client  (Ctrl+C để dừng)", flush=True)
+    return subprocess.call(cmd, env=env)
 
 
 def has_video_link(text: str) -> bool:

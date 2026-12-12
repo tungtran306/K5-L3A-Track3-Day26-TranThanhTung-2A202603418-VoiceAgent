@@ -13,7 +13,7 @@ Tổng đài miễn cước hỗ trợ mua hàng và bảo hành là một tám 
 Laptop và điện thoại chính hãng mua tại TechNova được bảo hành mười hai tháng theo tiêu chuẩn nhà sản xuất. Phụ kiện như cáp sạc, chuột và bàn phím được bảo hành sáu tháng nếu lỗi từ phần cứng.
 
 ## Điều kiện đổi mới trong ba mươi ngày đầu là gì?
-Sản phẩm phát sinh lỗi phần cứng do nhà sản xuất trong ba mươi ngày đầu sẽ được đổi máy mới nguyên hộp cùng mẫu. Máy đổi trả phải giữ nguyên tem bảo hành, đủ phụ kiện đi kèm và không bị rơi vỡ hay vào nước.
+Sản phẩm mới mua phát sinh lỗi phần cứng do nhà sản xuất trong tháng đầu, tức ba mươi ngày đầu, sẽ được đổi máy mới nguyên hộp cùng mẫu. Máy đổi trả phải giữ nguyên tem bảo hành, đủ phụ kiện đi kèm và không bị rơi vỡ hay vào nước.
 
 ## Trường hợp nào bị từ chối bảo hành miễn phí?
 Các lỗi do người dùng làm rơi vỡ, rớt bể màn hình, va đập, móp méo vỏ, ngấm chất lỏng hoặc tự ý tháo mở máy sẽ bị từ chối bảo hành miễn phí. Thiết bị có dấu hiệu cháy nổ do dùng sai bộ sạc không chính hãng cũng không nằm trong diện bảo hành.
