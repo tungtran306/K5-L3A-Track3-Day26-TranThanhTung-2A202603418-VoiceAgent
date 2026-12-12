@@ -1,12 +1,86 @@
 [
-  {"question": "voice agent là cái gì vậy", "expect": "Voice agent là gì?"},
-  {"question": "pipeline cascade hoạt động ra sao", "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"},
-  {"question": "STT là gì", "expect": "Speech-to-Text STT là gì?"},
-  {"question": "tổng hợp giọng nói text to speech", "expect": "Text-to-Speech TTS là gì?"},
-  {"question": "VAD dùng để làm gì", "expect": "VAD phát hiện giọng nói là gì?"},
-  {"question": "do tre cua voice agent", "expect": "Độ trễ latency trong voice agent là gì?"},
-  {"question": "cách giảm độ trễ cho bot", "expect": "Làm sao để giảm độ trễ?"},
-  {"question": "ngắt lời bot khi nó đang nói", "expect": "Barge-in hay ngắt lời là gì?"},
-  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
-  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+  {
+    "question": "mấy giờ cửa hàng mở cửa vậy bạn",
+    "expect": "Cửa hàng mở cửa mấy giờ và địa chỉ ở đâu?"
+  },
+  {
+    "question": "trung tam bao hanh co lam viec chu nhat khong",
+    "expect": "Trung tâm bảo hành kỹ thuật làm việc mấy giờ?"
+  },
+  {
+    "question": "cho mình xin số điện thoại tổng đài hỗ trợ",
+    "expect": "Số tổng đài chăm sóc khách hàng và hỗ trợ kỹ thuật là gì?"
+  },
+  {
+    "question": "laptop mua ở shop được bảo hành mấy tháng",
+    "expect": "Thời hạn bảo hành tiêu chuẩn cho laptop và điện thoại là mấy tháng?"
+  },
+  {
+    "question": "máy mới mua bị lỗi trong tháng đầu có được đổi mới không",
+    "expect": "Điều kiện đổi mới trong ba mươi ngày đầu là gì?"
+  },
+  {
+    "question": "làm rơi vỡ hay vô nước có được bảo hành miễn phí không",
+    "expect": "Trường hợp nào bị từ chối bảo hành miễn phí?"
+  },
+  {
+    "question": "đem máy đi sửa bảo hành thì đợi lâu không",
+    "expect": "Sửa chữa bảo hành mất bao lâu và có phải đợi lâu không?"
+  },
+  {
+    "question": "tôi muốn trả hàng lấy lại tiền vì không ưng ý",
+    "expect": "Chính sách trả hàng hoàn tiền khi không ưng ý?"
+  },
+  {
+    "question": "shop co ho tro tra gop qua the tin dung khong",
+    "expect": "Cửa hàng có bán trả góp không và điều kiện thế nào?"
+  },
+  {
+    "question": "bên mình nhận thanh toán bằng chuyển khoản hay ví điện tử không",
+    "expect": "Hình thức thanh toán được chấp nhận tại cửa hàng?"
+  },
+  {
+    "question": "giao hang noi thanh phi ship bao nhieu va may tieng toi",
+    "expect": "Phí giao hàng và thời gian nhận hàng nội thành thế nào?"
+  },
+  {
+    "question": "đặt online ở tỉnh khác thì mấy ngày nhận được",
+    "expect": "Mua hàng online ở tỉnh thì giao mất mấy ngày?"
+  },
+  {
+    "question": "mua cho công ty cần xuất hóa đơn VAT được không",
+    "expect": "Có xuất hóa đơn đỏ VAT điện tử cho doanh nghiệp không?"
+  },
+  {
+    "question": "shop có nhận thu cũ đổi mới điện thoại không",
+    "expect": "Cửa hàng có chương trình thu cũ đổi mới không?"
+  },
+  {
+    "question": "vệ sinh laptop và cài phần mềm hết bao nhiêu tiền",
+    "expect": "Dịch vụ vệ sinh laptop và cài đặt phần mềm giá bao nhiêu?"
+  },
+  {
+    "question": "sinh viên mua laptop có được giảm giá không",
+    "expect": "Học sinh sinh viên mua laptop có ưu đãi giảm giá gì không?"
+  },
+  {
+    "question": "muốn kiểm tra tiến độ bảo hành đơn hàng xem ở đâu",
+    "expect": "Tra cứu tình trạng đơn hàng và tiến độ bảo hành ở đâu?"
+  },
+  {
+    "question": "giá vàng SJC hôm nay bao nhiêu một lượng",
+    "expect": null
+  },
+  {
+    "question": "thời tiết Hà Nội ngày mai có mưa không",
+    "expect": null
+  },
+  {
+    "question": "tỷ số trận bóng đá tối qua là bao nhiêu",
+    "expect": null
+  },
+  {
+    "question": "cách nấu phở bò chuẩn vị Hà Nội",
+    "expect": null
+  }
 ]

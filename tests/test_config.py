@@ -74,3 +74,31 @@ def test_summary_never_leaks_api_key(base_env):
     rendered = repr(cfg) + str(cfg.summary())
     assert base_env["OPENAI_API_KEY"] not in rendered
     assert mask_secret("sk-replace_me") == "<chưa đặt>"
+
+
+def test_gemini_stt_and_gtts_config(base_env):
+    env = {
+        **base_env,
+        "STT_PROVIDER": "gemini",
+        "TTS_PROVIDER": "gtts",
+        "GEMINI_API_KEY": "gm-test-key",
+    }
+    cfg = load_config(env)
+    cfg.validate()
+    assert cfg.required_providers() == {"openai", "gemini", "gtts"}
+    assert cfg.model_for("stt") == "gemini-3.5-flash-lite"
+
+
+def test_gemini_stt_requires_gemini_key(base_env):
+    env = {**base_env, "STT_PROVIDER": "gemini"}
+    with pytest.raises(ConfigError, match="GEMINI_API_KEY"):
+        load_config(env).validate()
+
+
+def test_google_stt_and_gtts_require_only_llm_key(base_env):
+    env = {**base_env, "STT_PROVIDER": "google", "TTS_PROVIDER": "gtts"}
+    cfg = load_config(env)
+    cfg.validate()
+    assert cfg.model_for("stt") == "google-web-speech"
+    assert cfg.model_for("tts") == "gtts"
+    assert "STT" not in cfg.summary() or "google:google-web-speech" in cfg.summary()["stt"]

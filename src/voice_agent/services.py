@@ -42,6 +42,18 @@ def build_stt(cfg: AgentConfig):
                 **_drop_empty(model=model, language=_language(cfg.language))
             ),
         )
+    if cfg.stt_provider == "gemini":
+        from .providers import GeminiSTTService
+
+        return GeminiSTTService(
+            api_key=cfg.api_key("gemini"),
+            model=model or "gemini-3.5-flash-lite",
+            language=_language(cfg.language),
+        )
+    if cfg.stt_provider == "google":
+        from .providers import GoogleSpeechSTTService
+
+        return GoogleSpeechSTTService(language=_language(cfg.language))
     raise ValueError(f"STT provider không hỗ trợ: {cfg.stt_provider}")
 
 
@@ -94,6 +106,14 @@ def build_tts(cfg: AgentConfig):
             settings=CartesiaTTSService.Settings(
                 **_drop_empty(model=model, voice=cfg.tts_voice, language=_language(cfg.language))
             ),
+        )
+    if cfg.tts_provider == "gtts":
+        from .providers import GTTSService
+
+        return GTTSService(
+            language=_language(cfg.language),
+            voice=cfg.tts_voice,
+            speed=cfg.tts_speed,
         )
     raise ValueError(f"TTS provider không hỗ trợ: {cfg.tts_provider}")
 

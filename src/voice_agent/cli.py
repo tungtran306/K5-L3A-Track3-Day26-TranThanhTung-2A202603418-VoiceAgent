@@ -56,6 +56,18 @@ def ping_provider(cfg, provider: str) -> tuple[bool, str]:
     """Gọi một API rẻ (liệt kê model) để xác nhận key dùng được. Không tốn token."""
     import httpx
 
+    if provider in ("gtts", "google"):
+        url = (
+            "https://translate.google.com"
+            if provider == "gtts"
+            else "https://www.google.com"
+        )
+        try:
+            status = httpx.get(url, timeout=10).status_code
+        except httpx.HTTPError as exc:
+            return False, f"không kết nối được ({exc.__class__.__name__})"
+        return (status < 500, "sẵn sàng (miễn phí, không cần key)")
+
     key = cfg.api_key(provider)
     requests = {
         "openai": (
@@ -75,6 +87,10 @@ def ping_provider(cfg, provider: str) -> tuple[bool, str]:
         "cartesia": (
             "https://api.cartesia.ai/voices",
             {"X-API-Key": key, "Cartesia-Version": "2025-04-16"},
+        ),
+        "gemini": (
+            "https://generativelanguage.googleapis.com/v1beta/models",
+            {"x-goog-api-key": key},
         ),
     }
     url, headers = requests[provider]

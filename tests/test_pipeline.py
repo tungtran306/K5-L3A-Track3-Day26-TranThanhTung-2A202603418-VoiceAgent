@@ -40,6 +40,29 @@ def test_bot_module_imports():
             "AnthropicLLMService",
             "CartesiaTTSService",
         ),
+        (
+            {
+                "STT_PROVIDER": "google",
+                "STT_MODEL": "",
+                "TTS_PROVIDER": "gtts",
+                "TTS_MODEL": "",
+            },
+            "GoogleSpeechSTTService",
+            "OpenAILLMService",
+            "GTTSService",
+        ),
+        (
+            {
+                "STT_PROVIDER": "gemini",
+                "GEMINI_API_KEY": "gm-test",
+                "STT_MODEL": "",
+                "TTS_PROVIDER": "gtts",
+                "TTS_MODEL": "",
+            },
+            "GeminiSTTService",
+            "OpenAILLMService",
+            "GTTSService",
+        ),
     ],
 )
 def test_service_factory(base_env, overrides, stt_cls, llm_cls, tts_cls):
